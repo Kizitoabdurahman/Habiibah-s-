@@ -1,0 +1,456 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #d98fa6;
+  --pink-dark: #b96782;
+  --lavender: #9b87c2;
+  --cream: #fff9f5;
+  --text: #3c333a;
+  --muted: #766b74;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow: hidden;
+}
+
+
+/* Progress */
+
+.progress {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #806d78;
+}
+
+
+/* Pages */
+
+.page {
+  display: none;
+  min-height: 100svh;
+  width: 100%;
+  padding: 80px 20px 40px;
+  place-items: center;
+  text-align: center;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(217,143,166,.16),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(155,135,194,.16),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #fffaf7,
+      #fff1f5,
+      #f5f0fc
+    );
+}
+
+.page.active {
+  display: grid;
+  animation: enter .6s ease;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+/* Content */
+
+.content {
+  width: min(850px, 94%);
+}
+
+small {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--pink-dark);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.flower {
+  font-size: 55px;
+  margin-bottom: 15px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+h1,
+h2 {
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+h1 {
+  font-size: clamp(3rem, 9vw, 6rem);
+}
+
+h2 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+}
+
+h1 span,
+h2 span {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--pink-dark),
+    var(--lavender)
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.content > p {
+  max-width: 600px;
+  margin: 25px auto 30px;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+
+/* Buttons */
+
+button {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.next,
+#finish {
+  padding: 15px 24px;
+  border-radius: 50px;
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--pink),
+      var(--lavender)
+    );
+
+  box-shadow:
+    0 12px 30px rgba(130,90,130,.2);
+
+  transition: .3s;
+}
+
+.next:hover,
+#finish:hover {
+  transform: translateY(-3px);
+}
+
+.back {
+  padding: 14px 20px;
+  border-radius: 50px;
+  color: var(--muted);
+  background: rgba(255,255,255,.7);
+}
+
+
+/* Cards */
+
+.card {
+  width: min(600px, 100%);
+  margin: 30px auto 18px;
+  padding: 30px;
+
+  border-radius: 28px;
+
+  background: rgba(255,255,255,.7);
+
+  border: 1px solid rgba(255,255,255,.9);
+
+  box-shadow:
+    0 20px 60px rgba(100,70,90,.08);
+
+  backdrop-filter: blur(15px);
+}
+
+.icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.card p + p {
+  margin-top: 12px;
+}
+
+.note {
+  width: min(600px, 100%);
+  margin: auto;
+  padding: 18px;
+  border-radius: 18px;
+
+  background: #fff0f4;
+
+  color: var(--muted);
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+
+/* Three cards */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 35px 0 25px;
+}
+
+.mini-card {
+  padding: 28px 20px;
+  border-radius: 25px;
+
+  background: white;
+
+  box-shadow:
+    0 15px 45px rgba(100,70,90,.07);
+
+  transition: .3s;
+}
+
+.mini-card:hover {
+  transform: translateY(-5px);
+}
+
+.mini-card div {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.mini-card h3 {
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.mini-card p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.simple-message {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+
+/* Final */
+
+.final-page {
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(255,255,255,.2),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #bd8b9d,
+      #9583b8
+    );
+
+  color: white;
+}
+
+.final-page small {
+  color: rgba(255,255,255,.75);
+}
+
+.final-card {
+  width: min(600px, 100%);
+  margin: 30px auto;
+  padding: 28px;
+
+  border-radius: 25px;
+
+  background: rgba(255,255,255,.12);
+
+  border: 1px solid rgba(255,255,255,.2);
+
+  backdrop-filter: blur(15px);
+}
+
+.final-card p {
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.final-card strong {
+  font-size: 13px;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* Floating decorations */
+
+.decorations span {
+  position: fixed;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .2;
+  animation: drift 7s infinite ease-in-out;
+}
+
+.decorations span:nth-child(1) {
+  top: 15%;
+  left: 8%;
+}
+
+.decorations span:nth-child(2) {
+  top: 25%;
+  right: 10%;
+  animation-delay: 1s;
+}
+
+.decorations span:nth-child(3) {
+  bottom: 20%;
+  left: 10%;
+  animation-delay: 2s;
+}
+
+.decorations span:nth-child(4) {
+  bottom: 15%;
+  right: 12%;
+  animation-delay: 3s;
+}
+
+.decorations span:nth-child(5) {
+  top: 50%;
+  left: 25%;
+  animation-delay: 1.5s;
+}
+
+@keyframes drift {
+  50% {
+    transform: translateY(-20px) rotate(10deg);
+  }
+}
+
+
+/* Hearts */
+
+.heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  font-size: 20px;
+
+  animation:
+    rise 1.4s ease forwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(.7);
+  }
+
+  to {
+    opacity: 0;
+    transform:
+      translateY(-180px)
+      translateX(var(--move))
+      scale(1.2);
+  }
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .mini-card {
+    padding: 20px;
+  }
+
+  .buttons {
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+
+  .next,
+  .back,
+  #finish {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  h1 {
+    font-size: 3.1rem;
+  }
+
+  h2 {
+    font-size: 2.7rem;
+  }
+
+}
